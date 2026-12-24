@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/
+media/
+staticfiles/
+ml_models/*
+!ml_models/.gitkeep

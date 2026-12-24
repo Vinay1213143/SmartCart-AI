@@ -1,0 +1,1 @@
+Bootstrap is loaded from the official jsDelivr CDN in base.html. Download vendor assets here for offline deployment.

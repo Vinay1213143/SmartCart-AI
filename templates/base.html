@@ -1,0 +1,14 @@
+{% load static %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}SmartCart AI{% endblock %}</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="{% static 'css/style.css' %}" rel="stylesheet"></head><body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top"><div class="container">
+<a class="navbar-brand fw-bold" href="/">SmartCart <span class="text-warning">AI</span></a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="nav"><form class="d-flex mx-lg-auto my-2 my-lg-0 searchbox" action="{% url 'product_list' %}"><input id="navSearch" class="form-control" name="q" placeholder="Search products..." autocomplete="off"><button class="btn btn-warning">Search</button><div id="suggestions"></div></form>
+<ul class="navbar-nav ms-auto align-items-lg-center"><li class="nav-item"><a class="nav-link" href="{% url 'product_list' %}">Shop</a></li><li class="nav-item"><a class="nav-link" href="{% url 'wishlist' %}">Wishlist</a></li><li class="nav-item"><a class="nav-link" href="{% url 'cart' %}">Cart ({{ nav_cart_count }})</a></li><li class="nav-item"><a class="nav-link" href="{% url 'chatbot' %}">AI Assistant</a></li>
+{% if user.is_authenticated %}<li class="nav-item"><a class="nav-link" href="{% url 'profile' %}">Hi {{ user.username }}</a></li><li class="nav-item"><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-light">Logout</button></form></li>{% else %}<li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Login</a></li><li class="nav-item"><a class="btn btn-warning btn-sm" href="{% url 'register' %}">Register</a></li>{% endif %}</ul></div></div></nav>
+<main class="container py-4">{% if messages %}{% for message in messages %}<div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show">{{ message }}<button class="btn-close" data-bs-dismiss="alert"></button></div>{% endfor %}{% endif %}{% block content %}{% endblock %}</main>
+<footer class="bg-dark text-light mt-5 py-4"><div class="container d-flex flex-wrap justify-content-between"><span>© 2026 SmartCart AI · Educational marketplace project</span><span><a href="{% url 'chatbot' %}">Shopping help</a> · <a href="{% url 'product_list' %}">Products</a></span></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="{% static 'js/app.js' %}"></script></body></html>
